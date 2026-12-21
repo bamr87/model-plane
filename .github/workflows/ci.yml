@@ -1,0 +1,46 @@
+# The model plane's checks on every push and pull request: the three offline
+# suites, the catalog and the account held to their rules and to the hub's
+# registry and pins (a sparse checkout of bamr87/bamr87's _data/).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: bamr87/bamr87
+          path: hub
+          sparse-checkout: |
+            _data/projects.yml
+            _data/fleet.yml
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyyaml
+      - name: Tests
+        env:
+          FLEET_HOME: ${{ github.workspace }}/hub
+        run: |
+          python tests/test_catalog.py
+          python tests/test_profiles.py
+          python tests/test_account.py
+      - name: Catalog, profiles, account and preset
+        env:
+          FLEET_HOME: ${{ github.workspace }}/hub
+          MODEL_PLANE_PYTHON: python
+        run: |
+          bin/model-plane check
+          bin/model-plane account check
+          bin/model-plane preset --check

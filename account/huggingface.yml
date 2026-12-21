@@ -1,0 +1,50 @@
+# account/huggingface.yml — the Hugging Face account the model plane acts as.
+#
+# The account's name is public; its tokens never enter this repository, the hub
+# or the model store (every runtime mounts the store, so a token there would reach
+# each container). The node keeps them in its own .env; `model-plane account
+# login` checks the one it is given and keeps it at `token_path`, mode 600, where
+# the pulls and the collections find it.
+#
+#   model-plane account whoami                 who the token is and what it may do (never the token)
+#   model-plane account login [--env NAME]     check $HF_TOKEN (or NAME) and keep it at token_path
+#   model-plane account collections            one collection per specialization, planned from catalog/
+#   model-plane account collections --apply    create or update them on the Hub (a write to the account)
+schema: model-plane-hf-account/v1
+
+# The account's name on the Hub. Set by `model-plane account login --record` from
+# what the token says; a sync refuses a token that belongs to anyone else.
+user: null
+
+# Where `account login` keeps the token on the node: outside the store, which the
+# runtimes mount read-only, and outside every checkout.
+token_path: ~/.config/model-plane/hf/token
+
+# What each token is for. A pull of a public model needs none, but an
+# authenticated one is rate-limited per account rather than per address; a
+# gated model needs its terms accepted on the Hub by this account first.
+tokens:
+  - env: HF_TOKEN
+    needs: read
+    for: 'pulls: gated models, and the per-account rate limit'
+  - env: HF_TOKEN_WRITE
+    needs: write
+    for: "the collections and the account's own model repositories"
+
+# One collection per specialization of catalog/profiles.yml: each candidate model
+# at the repository the plane pins, with its roles and why it is there. Ollama
+# library tags are listed by their `hf_twin`. Private until the maintainer says so.
+collections:
+  private: true
+  title: 'Fleet · {title}'
+  # Specializations whose collection is planned; empty means every one.
+  only: []
+
+# The account's own model repositories: weights the fleet makes. None yet; the
+# first is ADR 0022's adapted coding model (docs/PLANE.md, LOCAL-MODEL.md P2),
+# private until a release says otherwise.
+repos: []
+
+# Gated models whose terms this account has accepted on the Hub. None: every
+# model the catalog pins is public and ungated.
+gated: []

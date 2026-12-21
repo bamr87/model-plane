@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+# model-plane — the fleet's Hugging Face model plane (python -m model_plane).
+# Runs on $MODEL_PLANE_PYTHON, else the node's hf venv (it has huggingface_hub and
+# PyYAML, which `account` needs), else python3 (everything but `account`'s Hub calls).
+here=$(cd "$(dirname "$0")/.." && pwd)
+py=${MODEL_PLANE_PYTHON:-}
+[ -n "$py" ] || { [ -x /mnt/fast/llm/venvs/hf/bin/python ] && py=/mnt/fast/llm/venvs/hf/bin/python; }
+[ -n "$py" ] || py=python3
+PYTHONPATH="$here/src${PYTHONPATH:+:$PYTHONPATH}" exec "$py" -m model_plane "$@"

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "model-plane"
+version = "0.1.0"
+description = "The bamr87 fleet's Hugging Face model plane: catalog, per-repo profiles, eval stacks, runtimes and the Hub account"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+# Always the latest (the fleet's dependency rule): no pins, no ceilings, no lockfile.
+dependencies = ["pyyaml"]
+
+[project.optional-dependencies]
+hf = ["huggingface_hub"]
+
+[project.scripts]
+model-plane = "model_plane.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
