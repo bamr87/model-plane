@@ -34,9 +34,11 @@ tokens:
 # One collection per specialization of catalog/profiles.yml: each candidate model
 # at the repository the plane pins, with its roles and why it is there. Ollama
 # library tags are listed by their `hf_twin`. Private until the maintainer says so.
+# `{short}` is the specialization's title before its dash, `{title}` all of it; the
+# Hub caps a title at 60 characters, so the description carries the rest.
 collections:
   private: true
-  title: 'Fleet · {title}'
+  title: 'Fleet · {short}'
   # Specializations whose collection is planned; empty means every one.
   only: []
 

@@ -79,8 +79,8 @@ def validate(acct: dict, prof: dict | None = None, cat: dict | None = None) -> l
         if (t or {}).get("needs") not in ("read", "write"):
             out.append(f"tokens[{i}]: needs must be read or write")
     col = acct.get("collections") or {}
-    if "{title}" not in str(col.get("title") or ""):
-        out.append("collections.title must use {title}")
+    if not any(ph in str(col.get("title") or "") for ph in ("{title}", "{short}")):
+        out.append("collections.title must use {title} or {short}")
     if prof is not None:
         known = set((prof.get("specializations") or {}).keys())
         for name in col.get("only") or []:
@@ -211,7 +211,8 @@ def collections_plan(root: Path) -> dict:
             note = f"{', '.join(it['roles'])} · pinned {it['pin']} · {it['why']}"
             rows.append({"repo": it["repo"], "models": it["models"], "roles": it["roles"], "note": _cut(note, NOTE_MAX)})
         out.append({"specialization": name,
-                    "title": _cut(str(col.get("title") or "{title}").replace("{title}", str(spec.get("title") or name)), TITLE_MAX),
+                    "title": _cut(str(col.get("title") or "{short}").replace("{title}", str(spec.get("title") or name))
+                                  .replace("{short}", str(spec.get("title") or name).split(" — ")[0]), TITLE_MAX),
                     "description": _cut(str(spec.get("why") or spec.get("title") or name), DESCRIPTION_MAX),
                     "private": bool(col.get("private", True)), "items": rows})
     return {"user": acct.get("user"), "collections": out}

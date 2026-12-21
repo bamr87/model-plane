@@ -133,7 +133,7 @@ class ValidateTests(unittest.TestCase):
         a.update(schema="x", token_path="", tokens=[{"env": "not a name", "needs": "admin"}])
         a["collections"] = {"title": "no placeholder", "only": ["ghost"]}
         text = "\n".join(acc.validate(a, PROFILES))
-        for bit in ("schema", "token_path is missing", "env must name", "needs must be", "{title}", "'ghost'"):
+        for bit in ("schema", "token_path is missing", "env must name", "needs must be", "{title} or {short}", "'ghost'"):
             self.assertIn(bit, text)
 
 
