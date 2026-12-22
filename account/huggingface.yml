@@ -14,7 +14,7 @@ schema: model-plane-hf-account/v1
 
 # The account's name on the Hub. Set by `model-plane account login --record` from
 # what the token says; a sync refuses a token that belongs to anyone else.
-user: null
+user: bamr87
 
 # Where `account login` keeps the token on the node: outside the store, which the
 # runtimes mount read-only, and outside every checkout.
