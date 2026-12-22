@@ -43,7 +43,7 @@ The plane acts as one Hugging Face account. Its name lives in `account/huggingfa
 set -a; . ~/bamr87/.env; set +a; bin/model-plane account login --record   # prints the account and the token's role, never the token
 ```
 
-From then on a pull runs as the account (`HF_TOKEN_PATH` in its commands: the account's rate limit, and gated models once their terms are accepted), and `account collections --apply` keeps one private collection per specialization on the Hub, each model with its roles and its pin.
+From then on a pull runs as the account (`HF_TOKEN_PATH` in its commands: the account's rate limit, and gated models once their terms are accepted), and `account collections --apply` keeps one private collection per specialization on the Hub, each model with its roles and its pin. The ten were created on 2026-12-21; [`account/collections.yml`](account/collections.yml) records each one's slug, and a second `--apply` changes nothing unless the profiles do.
 
 ## Where it runs
 

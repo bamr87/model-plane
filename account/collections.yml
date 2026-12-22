@@ -1,0 +1,14 @@
+# account/collections.yml — the Hub's slug of each specialization's collection.
+# Written only by `model-plane account collections --apply`.
+schema: model-plane-hf-collections/v1
+collections:
+  assistant: bamr87/fleet-assistants-6b29fd1bbf715b56162fcdda
+  code: bamr87/fleet-code-6b29fd18c53d5422be123d59
+  documents: bamr87/fleet-documents-6b29fd15777c083504db2e99
+  finance: bamr87/fleet-finance-6b29fd133c83525e9f35514b
+  forecasting: bamr87/fleet-forecasting-6b29fd1acb0be5171fe3c861
+  legal: bamr87/fleet-law-6b29fd1183f6c725a2216af9
+  media: bamr87/fleet-media-6b29fd1afbf5d952804e40b6
+  privacy: bamr87/fleet-privacy-and-safety-6b29fd1999cdd1b762f10c66
+  retrieval: bamr87/fleet-knowledge-6b29fd16bf715b56162fc95e
+  speech: bamr87/fleet-speech-6b29fd15fa4a601ba301e72a
