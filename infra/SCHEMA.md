@@ -19,7 +19,7 @@ coverage: listed
 | entry | kind | purpose | rules |
 | --- | --- | --- | --- |
 | `README.md` | file | What runs, the store, the hf CLI, the install and rollback steps, and sharing the card | required |
-| `llama-server.container` | file | The Quadlet for llama.cpp's server in router mode: the pinned ROCm image, GPU devices, loopback port 11435, `fleet` network, the store read-only, the preset | required |
+| `llama-server.container` | file | The Quadlet for llama.cpp's server in router mode: the pinned ROCm image, GPU devices, loopback port 11435, `fleet` network, the store read-only, the preset, and `--models-memory-margin`, which must equal the catalog's `gpu.headroom_gb` in MiB (a test holds them equal) | required |
 | `llama-models.ini` | file | The router's preset, generated from the catalog by `model-plane preset --write`; never hand-edited | required |
 | `speaches.container` | file | The Quadlet for speaches on the CPU: loopback port 11436, `fleet` network, the store as its Hub cache, read-only | required |
 | `hf-lab.Containerfile` | file | The ROCm PyTorch image with the Hugging Face libraries, offline, for batch jobs and adapter training | required |

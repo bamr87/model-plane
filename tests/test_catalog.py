@@ -456,6 +456,8 @@ class WiringTests(unittest.TestCase):
         self.assertIn("big-00001-of-00002.gguf", text, "a sharded model starts at its first shard")
         self.assertNotIn("[ner-1]", text, "only llama-server's models")
         self.assertIn("load-on-startup = true", text)
+        self.assertIn("[*]\nfit-target = 2048\n", text, "the fixture's headroom_gb 2 in MiB")
+        self.assertNotIn("n-gpu-layers", text)
 
     def test_the_cli(self):
         out = io.StringIO()
@@ -488,6 +490,16 @@ class CommittedTests(unittest.TestCase):
         c = hf.load(HUB)
         rel = c["runtimes"]["llama-server"]["preset"]
         self.assertEqual((HUB / rel).read_text(encoding="utf-8"), hf.preset_text(c), f"stale: model-plane preset --write")
+
+    def test_the_router_keeps_the_catalogs_headroom_free(self):
+        c = hf.load(HUB)
+        mib = hf.headroom_mib(c)
+        self.assertGreater(mib, 0, "gpu.headroom_gb: the desktop needs part of the card")
+        quadlet = (HUB / "infra" / "llama-server.container").read_text(encoding="utf-8")
+        self.assertIn(f"--models-memory-margin {mib} ", quadlet, "the router's margin is gpu.headroom_gb in MiB")
+        preset = (HUB / c["runtimes"]["llama-server"]["preset"]).read_text(encoding="utf-8")
+        self.assertIn(f"fit-target = {mib}\n", preset)
+        self.assertNotIn("n-gpu-layers", preset, "a fixed layer count turns llama.cpp's fit off")
 
     def test_the_ollama_library_pins_match_ai_models_local(self):
         c = hf.load(HUB)

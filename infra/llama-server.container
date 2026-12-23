@@ -47,7 +47,12 @@ Environment=HF_HUB_OFFLINE=1
 # reranker are the first two loaded; a chat model replaces the least recently
 # used). One slot per model: a harness is one stream (infra/ollama/README.md).
 # A model idle for 10 minutes sleeps and frees the card, as OLLAMA_KEEP_ALIVE=10m.
-Exec=--models-preset /etc/llama/models.ini --models-max 2 --parallel 1 --sleep-idle-seconds 600 --host 0.0.0.0 --port 8080
+# The desktop's share of the card: before loading a model the router unloads the
+# least recently used ones until the new one fits with this many MiB still free,
+# and each model's own fit (the preset's fit-target) keeps the same margin. It is
+# the catalog's gpu.headroom_gb in MiB (tests/test_catalog.py holds them equal).
+# Without it a 14.5 GB model left the desktop under 1 GiB and KWin hung (2026-12).
+Exec=--models-preset /etc/llama/models.ini --models-max 2 --models-memory-margin 1536 --parallel 1 --sleep-idle-seconds 600 --host 0.0.0.0 --port 8080
 
 [Service]
 Restart=always
